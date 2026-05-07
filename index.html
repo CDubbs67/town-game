@@ -12,19 +12,14 @@
     <div class="scene">
         <div class="car-mover" id="car-mover">
             <div class="car" id="car">
-                <!-- Main Body (Lower) -->
                 <div class="wall body-front" id="wall-front"></div>
                 <div class="wall body-back" id="wall-back"></div>
                 <div class="wall body-left" id="wall-left"></div>
                 <div class="wall body-right" id="wall-right"></div>
                 <div class="wall body-bottom" id="wall-bottom"></div>
-                
-                <!-- Cabin (Upper) -->
                 <div class="wall cabin-top" id="wall-top"></div>
                 <div class="wall cabin-left" id="wall-cabin-left"></div>
                 <div class="wall cabin-right" id="wall-cabin-right"></div>
-                
-                <!-- The Windows and Hood -->
                 <div class="wall windshield" id="wall-windshield"></div>
                 <div class="wall hood" id="wall-hood"></div>
             </div>
@@ -32,11 +27,14 @@
     </div>
 
     <div class="ui-panel">
-        <h1>Car Customizer</h1>
+        <div class="header">
+            <h1>Car Customizer</h1>
+            <button id="reset-all-btn" class="icon-btn" title="Reset All">🔄</button>
+        </div>
         
         <div class="control-group">
             <label>Select Part to Design</label>
-            <select id="face-selector" size="5"> <!-- 'size' makes it a list instead of a dropdown -->
+            <select id="face-selector" size="5">
                 <option value="front" selected>Front Grill</option>
                 <option value="back">Rear</option>
                 <option value="left">Body Left</option>
@@ -59,12 +57,13 @@
                 <div class="tool-selector">
                     <button class="tool-btn active" data-tool="brush">🖌️ Brush</button>
                     <button class="tool-btn" data-tool="circle">⭕ Circle</button>
+                    <button class="tool-btn" data-tool="eraser">🧽 Eraser</button>
                 </div>
                 <canvas id="paint-canvas" width="80" height="40"></canvas>
                 <div class="canvas-tools">
                     <input type="color" id="brush-color" value="#ffffff">
                     <input type="range" id="brush-size" min="1" max="20" value="5">
-                    <button id="clear-btn">Clear</button>
+                    <button id="clear-btn">Clear Canvas</button>
                 </div>
             </div>
 
@@ -88,7 +87,7 @@
             </div>
         </div>
 
-        <button id="apply-btn" class="primary-btn">Apply to Part</button>
+        <button id="apply-btn" class="primary-btn">Apply & Save</button>
     </div>
 
     <script src="script.js"></script>

@@ -12,6 +12,7 @@
   --glass-border: rgba(255, 255, 255, 0.1);
   --car-color: #2563eb;
   --window-color: rgba(148, 163, 184, 0.5);
+  --canvas-bg: #1a1a2e;
 }
 
 html, body {
@@ -32,10 +33,7 @@ html, body {
   background: radial-gradient(circle at 70% 30%, #1e293b, #0f172a);
 }
 
-.car-mover {
-  transform-style: preserve-3d;
-  /* Animation removed as per request */
-}
+.car-mover { transform-style: preserve-3d; }
 
 .car {
   position: relative;
@@ -56,29 +54,23 @@ html, body {
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
 }
 
-/* --- LOWER BODY (200x40x80) --- */
+/* 3D Geometry */
 .body-front { width: 80px; height: 40px; margin: -20px 0 0 -40px; transform: translateX(100px) rotateY(90deg); }
 .body-back { width: 80px; height: 40px; margin: -20px 0 0 -40px; transform: translateX(-100px) rotateY(-90deg); }
 .body-left { width: 200px; height: 40px; margin: -20px 0 0 -100px; transform: translateZ(40px); }
 .body-right { width: 200px; height: 40px; margin: -20px 0 0 -100px; transform: translateZ(-40px) rotateY(180deg); }
 .body-bottom { width: 200px; height: 80px; margin: -40px 0 0 -100px; transform: translateY(20px) rotateX(90deg); background: #000; }
-
-/* --- HOOD --- */
 .hood { width: 80px; height: 80px; margin: -40px 0 0 -40px; transform: translateX(60px) translateY(-20px) rotateX(90deg); }
-
-/* --- CABIN --- */
 .cabin-top { width: 80px; height: 80px; margin: -40px 0 0 -40px; transform: translateX(-60px) translateY(-60px) rotateX(90deg); background: #1e293b; }
 .cabin-left { width: 80px; height: 40px; margin: -20px 0 0 -40px; transform: translateX(-60px) translateY(-40px) translateZ(40px); background: var(--window-color); }
 .cabin-right { width: 80px; height: 40px; margin: -20px 0 0 -40px; transform: translateX(-60px) translateY(-40px) translateZ(-40px) rotateY(180deg); background: var(--window-color); }
-
-/* --- WINDSHIELD --- */
 .windshield { 
   width: 80px; height: 58px; margin: -29px 0 0 -40px; 
   transform: translateX(0px) translateY(-40px) rotateY(90deg) rotateX(45deg); 
   background: rgba(186, 230, 253, 0.4); 
 }
 
-/* UI Panel Styling */
+/* UI Panel */
 .ui-panel {
   position: fixed;
   left: 20px;
@@ -97,12 +89,23 @@ html, body {
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
-h1 { font-size: 1.1rem; font-weight: 600; text-align: center; }
+.header { display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 1.1rem; font-weight: 600; }
+
+.icon-btn { 
+  background: rgba(255,255,255,0.1); 
+  border: none; 
+  font-size: 1.2rem; 
+  cursor: pointer; 
+  padding: 5px; 
+  border-radius: 8px;
+  transition: 0.3s;
+}
+.icon-btn:hover { background: #ef4444; transform: rotate(-90deg); }
 
 .control-group { display: flex; flex-direction: column; gap: 8px; }
 label { font-size: 0.65rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
 
-/* Face Selector List Styling */
 select {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--glass-border);
@@ -114,7 +117,7 @@ select {
 option { padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
 option:checked { background: var(--primary); color: white; }
 
-.tool-selector { display: flex; gap: 8px; margin-bottom: 10px; }
+.tool-selector { display: flex; gap: 5px; margin-bottom: 5px; }
 .tool-btn { 
   flex: 1; 
   background: rgba(255,255,255,0.05); 
@@ -123,30 +126,26 @@ option:checked { background: var(--primary); color: white; }
   padding: 8px; 
   border-radius: 8px; 
   cursor: pointer;
-  font-size: 0.8rem;
-  transition: 0.2s;
+  font-size: 0.75rem;
 }
 .tool-btn.active { background: var(--primary); border-color: var(--primary); }
 
 .tabs { display: flex; gap: 5px; }
-.tab-btn { flex: 1; font-size: 0.8rem; opacity: 0.6; padding: 10px; border-radius: 10px; cursor: pointer; }
+.tab-btn { flex: 1; font-size: 0.8rem; opacity: 0.6; padding: 8px; border-radius: 8px; cursor: pointer; }
 .tab-btn.active { opacity: 1; background: var(--primary); }
 
-.tab-content { display: none; }
-.tab-content.active { display: block; }
-
 #paint-canvas {
-  background: #000;
+  background: var(--canvas-bg);
   border-radius: 12px;
   width: 100%;
-  height: 120px;
+  height: 110px;
   cursor: crosshair;
   border: 1px solid var(--glass-border);
 }
 
-.canvas-tools { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-input[type="color"] { width: 35px; height: 35px; border: none; background: none; cursor: pointer; }
-input[type="range"] { flex: 1; }
+.canvas-tools { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+input[type="color"] { width: 30px; height: 30px; border: none; background: none; cursor: pointer; }
+#clear-btn { flex: 1; font-size: 0.7rem; padding: 5px; }
 
 .slider-row { display: flex; align-items: center; gap: 10px; font-size: 0.7rem; }
 .slider-row input { flex: 1; }
